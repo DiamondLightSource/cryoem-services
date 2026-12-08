@@ -154,7 +154,7 @@ class EMISPyB(CommonService):
             rw.transport.ack(header)
         elif message["expiry_time"] > time.time():
             self.log.warning(f"Failed call {command} due to timeout")
-            self._reject_message(header, transport=rw.transport)
+            self._reject_message(header, transport=rw.transport, requeue=False)
         else:
             self.log.error(f"ISPyB request for {command} failed")
             self._reject_message(header, transport=rw.transport)
