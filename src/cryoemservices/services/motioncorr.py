@@ -64,7 +64,7 @@ class MotionCorrParameters(BaseModel):
     dose_motionstats_cutoff: float = 4.0
     do_icebreaker_jobs: bool = True
     do_hole_segmentation: bool = False
-    lamella_angle: float | None = None
+    lamella_angle: float | None | str = None
     slurm_memory: int = 20000
     mc_uuid: int
     app_id: Optional[int] = None
@@ -78,6 +78,15 @@ class MotionCorrParameters(BaseModel):
         if experiment not in ["spa", "tomography"]:
             raise ValueError("Specify an experiment type of spa or tomography.")
         return experiment
+
+    @field_validator("lamella_angle")
+    @classmethod
+    def lamella_str_to_none(self, lamella_angle):
+        if lamella_angle in ["None", ""]:
+            lamella_angle = None
+        else:
+            lamella_angle = float(lamella_angle)
+        return lamella_angle
 
     model_config = ConfigDict(extra="allow")
 
