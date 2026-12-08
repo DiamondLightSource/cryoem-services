@@ -81,7 +81,7 @@ class MotionCorrParameters(BaseModel):
 
     @field_validator("lamella_angle")
     @classmethod
-    def lamella_str_to_none(self, lamella_angle):
+    def lamella_str_to_none(cls, lamella_angle):
         if lamella_angle in ["None", ""]:
             lamella_angle = None
         else:
