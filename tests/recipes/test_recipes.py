@@ -7,6 +7,9 @@ import pytest
 from pydantic import BaseModel
 
 from cryoemservices.services.bfactor_setup import BFactorParameters
+from cryoemservices.services.clem_align_and_merge import AlignAndMergeParameters
+from cryoemservices.services.clem_process_raw_lifs import ProcessRawLIFsParameters
+from cryoemservices.services.clem_process_raw_tiffs import ProcessRawTIFFsParameters
 from cryoemservices.services.correlative_align_images import AlignImagesParameters
 from cryoemservices.services.cryolo import CryoloParameters
 from cryoemservices.services.ctffind import CTFParameters
@@ -14,6 +17,7 @@ from cryoemservices.services.denoise import DenoiseParameters
 from cryoemservices.services.easymode import EasymodeParameters
 from cryoemservices.services.extract import ExtractParameters
 from cryoemservices.services.extract_class import ExtractClassParameters
+from cryoemservices.services.hole_segmentation import HoleSegmentationParameters
 from cryoemservices.services.icebreaker import IceBreakerParameters
 from cryoemservices.services.membrain_seg import MembrainSegParameters
 from cryoemservices.services.motioncorr import MotionCorrParameters
@@ -26,9 +30,6 @@ from cryoemservices.services.tomo_align_aretomo import AreTomoParameters
 from cryoemservices.services.tomo_align_imod import ImodTomoParameters
 from cryoemservices.wrappers.class2d_wrapper import Class2DParameters
 from cryoemservices.wrappers.class3d_wrapper import Class3DParameters
-from cryoemservices.wrappers.clem_align_and_merge import AlignAndMergeParameters
-from cryoemservices.wrappers.clem_process_raw_lifs import ProcessRawLIFsParameters
-from cryoemservices.wrappers.clem_process_raw_tiffs import ProcessRawTIFFsParameters
 from cryoemservices.wrappers.refine3d_wrapper import RefineParameters
 
 try:
@@ -83,6 +84,7 @@ known_services = {
     "EMISPyB": ISPyBParameters,
     "Extract": ExtractParameters,
     "ExtractClass": ExtractClassParameters,
+    "HoleSegmentation": HoleSegmentationParameters,
     "IceBreaker": IceBreakerParameters,
     "Images": BaseModel,
     "ImodTomoAlign": ImodTomoParameters,

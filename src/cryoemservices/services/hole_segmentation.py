@@ -1,5 +1,6 @@
 from pathlib import Path
 
+import pandas as pd
 from pydantic import BaseModel, ValidationError
 from workflows.recipe import wrap_subscribe
 
@@ -14,6 +15,7 @@ class HoleSegmentationParameters(BaseModel):
     output_dir: Path
     checkpoint: Path
     submit_to_slurm: bool = False
+    points_per_side: int = 8
     binning: int = 4
     min_area_fraction: float = 0.001
     beam_threshold: float = 10
@@ -117,6 +119,7 @@ class HoleSegmentation(CommonService):
             Path(segment_params.output_dir)
             / f"{segment_params.micrograph.stem}_mask.png"
         )
+        Path(segment_params.output_dir).mkdir(parents=True, exist_ok=True)
         if segment_params.submit_to_slurm:
             segment_command = [
                 "cryoemservices.segment_holes",
@@ -128,6 +131,8 @@ class HoleSegmentation(CommonService):
                 str(segment_params.output_dir),
                 "--checkpoint",
                 str(segment_params.checkpoint),
+                "--points_per_side",
+                str(segment_params.points_per_side),
                 "--binning",
                 str(segment_params.binning),
                 "--min_area_fraction",
@@ -152,11 +157,25 @@ class HoleSegmentation(CommonService):
                 impath=Path(segment_params.micrograph),
                 checkpoint=Path(segment_params.checkpoint),
                 output_dir=Path(segment_params.output_dir),
+                points_per_side=segment_params.points_per_side,
                 binning=segment_params.binning,
                 min_area_fraction=segment_params.min_area_fraction,
                 beam_threshold=segment_params.beam_threshold,
                 hole_threshold=segment_params.hole_threshold,
                 save_summary=segment_params.save_summary,
+            )
+
+            hole_df = pd.DataFrame([image_results])
+            output_csv = Path(segment_params.output_dir) / "hole_percentages.csv"
+            hole_df.to_csv(
+                output_csv, mode="a", header=not output_csv.exists(), index=False
+            )
+
+            # Save retained mask statistics
+            mask_df = pd.DataFrame(mask_results)
+            mask_csv = Path(segment_params.output_dir) / "mask_statistics.csv"
+            mask_df.to_csv(
+                mask_csv, mode="a", header=not mask_csv.exists(), index=False
             )
 
         self.log.info("Sending to Murfey")
