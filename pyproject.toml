@@ -73,7 +73,7 @@ murfey-db = [
     "murfey[server]",
 ]
 pipeliner = [
-    "ccpem-pipeliner@git+https://gitlab.com/ccpem/ccpem-pipeliner.git@26143bf03273c68c4246d09ca0226870e8e130f9",
+    "ccpem-pipeliner@git+https://gitlab.com/ccpem/ccpem-pipeliner.git@91f2a81b8f2e68ef5683e373f47519a1d3a07607",
 ]
 torch = [
     "membrain-seg",
