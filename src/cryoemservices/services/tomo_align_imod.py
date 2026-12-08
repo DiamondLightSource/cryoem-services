@@ -168,7 +168,6 @@ class ImodTomoAlign(CommonService):
                     str(adoc_file),
                     "-cpus",
                     str(tomo_params.cpus),
-                    "-bypass",
                 ],
                 capture_output=True,
                 timeout=25 * 60,

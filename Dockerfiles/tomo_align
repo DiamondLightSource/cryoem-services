@@ -42,6 +42,7 @@ RUN mkdir imod_install && \
     ./imod_5.1.9_RHEL8-64_CUDA12.0.sh -dir imod_install -skip -y
 ENV PATH=/imod_install/IMOD/bin:${PATH}
 ENV IMOD_DIR=/imod_install/IMOD
+ENV _JAVA_OPTIONS=-Duser.home=/tmp
 
 # Install AreTomo
 COPY --chown="${userid}":"${groupid}" packages/AreTomo3 /AreTomo3
