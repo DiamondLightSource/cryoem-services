@@ -126,7 +126,6 @@ def test_tomo_align_imod(
             f"{tmp_path}/recipe/Tomograms/{folder_uuid.hex}/batchDirective.adoc",
             "-cpus",
             "2",
-            "-bypass",
         ],
         capture_output=True,
         timeout=25 * 60,
