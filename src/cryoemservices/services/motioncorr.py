@@ -79,7 +79,7 @@ class MotionCorrParameters(BaseModel):
             raise ValueError("Specify an experiment type of spa or tomography.")
         return experiment
 
-    @field_validator("lamella_angle")
+    @field_validator("lamella_angle", mode="before")
     @classmethod
     def lamella_str_to_none(cls, lamella_angle):
         if lamella_angle in ["None", ""]:
