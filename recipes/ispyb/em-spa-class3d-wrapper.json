@@ -8,6 +8,8 @@
       "class3d_nr_iter": "{nr_iter}",
       "class_uuids": "{class_uuids}",
       "do_initial_model": "{do_initial_model}",
+      "gpus": "0:1",
+      "initial_model_gpus": "0,1",
       "initial_model_file": "{initial_model_file}",
       "initial_model_iterations": "{initial_model_iterations}",
       "mask_diameter": "{mask_diameter}",
