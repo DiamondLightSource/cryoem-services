@@ -73,7 +73,7 @@ murfey-db = [
     "murfey[server]",
 ]
 pipeliner = [
-    "ccpem-pipeliner",
+    "ccpem-pipeliner@git+https://gitlab.com/ccpem/ccpem-pipeliner.git@91f2a81b8f2e68ef5683e373f47519a1d3a07607",
 ]
 torch = [
     "membrain-seg",
@@ -101,9 +101,6 @@ combine_star_files = "cryoemservices.pipeliner_plugins.combine_star_files:main"
 "cryoemservices.service" = "cryoemservices.cli.start_service:run"
 "cryoemservices.wrap" = "cryoemservices.cli.run_wrapper:run"
 "relipy.link" = "cryoemservices.cli.project_linker:run"
-
-[project.entry-points."ccpem_pipeliner.jobs"]
-combine_star_files_job = "cryoemservices.pipeliner_plugins.combine_star_job:ProcessStarFiles"
 
 [project.entry-points."cryoemservices.services"]
 AreTomoAlign = "cryoemservices.services.tomo_align_aretomo:AreTomoAlign"
